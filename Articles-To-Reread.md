@@ -1,0 +1,1 @@
+* Deprecating Legacy Rails Subsystem http://myronmars.to/n/dev-blog/2011/12/deprecating-a-legacy-subsystem-in-rails
