@@ -8,6 +8,7 @@
 ### Python
 * http://try-python.appspot.com/
 * http://www.trypython.org/ requires silverlight
+* http://people.csail.mit.edu/pgbovine/python/tutor.html#mode=edit
 
 ### Redis
 * http://try.redis-db.com/
@@ -25,6 +26,7 @@
 ### Javascript
 * http://jsfiddle.net/
 * http://jsbin.com/
+* http://www.jshint.com/ linting
 
 ### Jasmine
 * http://try-jasmine.heroku.com/
