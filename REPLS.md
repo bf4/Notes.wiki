@@ -1,5 +1,5 @@
 # Online REPLs
-* A list of a bunch: http://repl.it/
+* A list of a bunch: http://repl.it/ and http://news.ycombinator.com/item?id=3056490
 
 ## Tutorials
 ### Ruby
@@ -7,14 +7,27 @@
 
 ### Python
 * http://try-python.appspot.com/
+* http://www.trypython.org/ requires silverlight
 
 ### Redis
 * http://try.redis-db.com/
 
+### Clojure
+* http://tryclj.com/
+
+### Haskell
+* http://tryhaskell.org/
+
 ## Fiddling
+### Node.js and jasmine
+* https://github.com/benrady/jezebel
+
 ### Javascript
 * http://jsfiddle.net/
 * http://jsbin.com/
+
+### Jasmine
+* http://try-jasmine.heroku.com/
 
 ### Coffeescript
 * http://coffeescript.org/
@@ -22,5 +35,10 @@
 ### Regular Expressions
 * http://rubular.com/
 * https://github.com/martinisoft/graffiti
+* http://rentzsch.github.com/JSRegexTeststand/
+
+### ARC
+* http://arclanguage.org/item?id=12212 http://evanrmurphy.posterous.com/try-arc-todo
+
 
 * Google closure compiler http://code.google.com/closure/
