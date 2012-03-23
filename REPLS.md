@@ -50,5 +50,6 @@
 ### ARC
 * http://arclanguage.org/item?id=12212 http://evanrmurphy.posterous.com/try-arc-todo
 
+# Other
 * vim color schemes http://bytefluent.com/vivify/
 * Google closure compiler http://code.google.com/closure/
