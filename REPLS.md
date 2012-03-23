@@ -19,6 +19,14 @@
 ### Haskell
 * http://tryhaskell.org/
 
+### Erlang
+* http://www.tryerlang.org/
+
+### MongoDB
+* http://try.mongodb.org/
+
+### Scala
+* http://www.tryscala.com/
 ## Fiddling
 ### Node.js and jasmine
 * https://github.com/benrady/jezebel
@@ -42,5 +50,5 @@
 ### ARC
 * http://arclanguage.org/item?id=12212 http://evanrmurphy.posterous.com/try-arc-todo
 
-
+* vim color schemes http://bytefluent.com/vivify/
 * Google closure compiler http://code.google.com/closure/
