@@ -15,6 +15,7 @@
 
 ### Clojure
 * http://tryclj.com/
+* http://www.4clojure.com/
 
 ### Haskell
 * http://tryhaskell.org/
