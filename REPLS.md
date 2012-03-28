@@ -45,6 +45,7 @@
 
 ### Regular Expressions
 * http://rubular.com/
+* http://rubyxp.com/ (I really like this)
 * https://github.com/martinisoft/graffiti
 * http://rentzsch.github.com/JSRegexTeststand/
 
