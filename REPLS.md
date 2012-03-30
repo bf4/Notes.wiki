@@ -36,6 +36,8 @@
 * http://jsfiddle.net/
 * http://jsbin.com/
 * http://www.jshint.com/ linting
+** packer: http://dean.edwards.name/packer/
+** decompressor: http://jsbeautifier.org/
 
 ### Jasmine
 * http://try-jasmine.heroku.com/
