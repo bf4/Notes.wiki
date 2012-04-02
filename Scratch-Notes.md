@@ -67,7 +67,7 @@ Mock an object's instance methods and set them arbitrarily
 * http://msdn.microsoft.com/en-us/vstudio/hh388566
 * http://msdn.microsoft.com/en-us/default.aspx
 * http://msmvps.com/blogs/coad/archive/2005/05/20/c-resources.aspx
-* 
+
 ## Books
 * free ebook: http://www.programmersheaven.com/2/CSharpBook
 * http://csharpindepth.com/Downloads.aspx
