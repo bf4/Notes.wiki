@@ -1,1 +1,3 @@
-Welcome to the Notes wiki!
+# Home
+
+## See my [[_pages]]
