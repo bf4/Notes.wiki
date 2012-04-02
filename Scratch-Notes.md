@@ -41,3 +41,39 @@ Mock an object's instance methods and set them arbitrarily
        end
     
      end
+
+# C# and .NET (MVC) Stuff
+
+## Mac
+* http://www.mono-project.com/Mono:OSX
+
+## Blog / Articles
+* http://weblogs.asp.net/scottgu/
+* http://stephenwalther.com/blog/
+
+## Tutorials
+* http://www.codeproject.com/Articles/207797/Learn-MVC-Model-view-controller-Step-by-Step-in-7
+* http://www.asp.net/get-started
+* http://www.csharp-station.com/Tutorial.aspx
+* http://msdn.microsoft.com/en-us/vstudio/hh341490
+
+## REPL code
+* http://rickardnilsson.net/post/2012/01/01/csharp-repl-and-interactive-interpreter.aspx
+* https://bitbucket.org/rickardn/csrepl/wiki/Home
+* http://www.mono-project.com/CsharpRepl
+* http://www.sliver.com/dotnet/SnippetCompiler/
+
+## Info
+* http://msdn.microsoft.com/en-us/vstudio/hh388566
+* http://msdn.microsoft.com/en-us/default.aspx
+* http://msmvps.com/blogs/coad/archive/2005/05/20/c-resources.aspx
+* 
+## Books
+* free ebook: http://www.programmersheaven.com/2/CSharpBook
+* http://csharpindepth.com/Downloads.aspx
+* http://www.albahari.com/nutshell/
+
+## Misc
+* http://www.linqpad.net/
+* http://www.innerworkings.com/
+* http://events.microsoft.com/Pages/Home.aspx#m=%3Br%3D0%3Bs%3D%3Byourrole%3D2%3Beventtype%3D2%3Blevel%3D2%3Btimelength%3D2%3Bv%3Dlist%3Bpi%3D%3Bmi%3D%3Bsi%3D%3Bai%3D
