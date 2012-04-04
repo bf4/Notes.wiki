@@ -42,6 +42,20 @@ Mock an object's instance methods and set them arbitrarily
     
      end
 
+
+# command line stuff
+
+
+see all the partials render in rails production logs sorted and with number of views (could be better)
+
+
+     cat log/production.log*  | grep Render | ruby -pe 'STDIN.readlines.map {|l| l.split(/ /).select {|i| i =~ /\// && !(i =~ /reqs\/sec/ || i =~ /\[/ || i =~ /gems/) }.map {|i| puts i.strip}  }' | sort |  uniq -c | ruby -pe 'STDIN.readlines.sort_by {|i| i[/\b\d+\b/].to_i}.each {|i| puts i.strip}' |  tee rendered_partials.log
+
+git reset for bash_profile
+
+    alias gitreset="git reset --hard origin/$(git branch | grep '*' | cut -d' ' -f2)"
+
+
 # C# and .NET (MVC) Stuff
 
 ## Mac
