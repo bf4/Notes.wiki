@@ -35,10 +35,15 @@ $$
 http://practicingruby.com/
 http://www.pragprog.com/
 http://railsbest.com/
-http://railscasts.com/pro
 http://readysetrails.com/
 http://subinterest.com/rubies-in-the-rough
 http://www.gschool.it/
+screencasts
+http://railscasts.com/pro
+http://destroyallsoftware.com
+http://rubytapas.com
+https://peepcode.com/
+
 
 other ruby  miscellany
 http://iwanttolearnruby.com/ (links)
