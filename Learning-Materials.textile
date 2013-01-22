@@ -43,7 +43,7 @@ http://railscasts.com/pro
 http://destroyallsoftware.com
 http://rubytapas.com
 https://peepcode.com/
-
+http://teamtreehouse.com/library (was thinkvitamin)
 
 other ruby  miscellany
 http://iwanttolearnruby.com/ (links)
