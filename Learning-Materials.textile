@@ -10,6 +10,7 @@ http://railsforzombies.org/
 http://guides.rubyonrails.org/getting_started.html
 http://testfirst.org/learn_ruby
 http://www.codecademy.com/tracks/ruby
+http://www.codeschool.com/courses/ruby-bits
 
 sample apps
 https://github.com/elm-city-craftworks/practicing-ruby-web
