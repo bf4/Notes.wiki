@@ -17,6 +17,8 @@ https://github.com/elm-city-craftworks/practicing-ruby-web
 https://github.com/thoughtbot/ruby-science/tree/master/example_app
 https://github.com/rails3book/ticketee-v2
 http://railsapps.github.com/rails-examples-tutorials.html
+http://rebuilding-rails.com/
+http://objectsonrails.com/
 
 $$
 http://practicingruby.com/
@@ -25,6 +27,7 @@ http://railsbest.com/
 http://railscasts.com/pro
 http://readysetrails.com/
 http://subinterest.com/rubies-in-the-rough
+http://www.gschool.it/
 
 other ruby  miscellany
 http://iwanttolearnruby.com/ (links)
