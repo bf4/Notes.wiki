@@ -443,6 +443,105 @@ Every command returns a value after execution. This value is called the exit sta
   - https://github.com/rockymadden/circleci-cli/blob/master/test/unit/help.bats
   - https://github.com/kward/shunit2/tree/master/source/2.1/doc
   - http://ngauthier.com/2012/02/quick-tests-with-bash.html
+  - http://www.shellcheck.net/
+    - `bin/test`    
+    ```bash
+    #!/usr/bin/env bash
+    
+    set -o pipefail
+    
+    check_files() {
+      # shellcheck disable=SC2124
+      local files=$@
+      echo
+      echo "Checking:"
+      echo "$files"
+      # shellcheck disable=SC2086
+      shellcheck --format=tty --shell=bash $files
+      result=$?
+    
+      if [[ $result -eq 0 ]]; then
+        echo "SUCCESS"
+      else
+        echo "FAILURE: $result. See https://github.com/koalaman/shellcheck/blob/master/shellcheck.1.md#return-values"
+        exit $result
+      fi
+    }
+    # shellcheck disable=SC2046
+    check_files $(find . \( -name '*.sh' -o -name '*.bash' \))
+    
+    check_files "$0"
+    ```
+
+    - `bin/setup`
+
+    ```bash
+    #!/usr/bin/env bash
+    set -eo pipefail
+    
+    linux() {
+      ./bin/setup_ci
+    }
+    
+    osx() {
+      brew update
+      brew install shellcheck || brew upgrade shellcheck
+    }
+    
+    if [ "$(uname -s)" = "Darwin" ]; then
+      osx
+    else
+      linux
+    fi
+    ```
+
+    - `bin/setup_ci`
+
+    ```bash
+    #!/usr/bin/env bash
+    # From https://github.com/Originate/git-town/blob/c6708385bbfe8b890c8ddb9e09ff0c991a9f3129/bin/circleci-install-shellcheck
+    set -e
+    
+    #
+    # Installs ShellCheck on CircleCI if necessary.
+    #
+    
+    
+    # the version of shellcheck to be installed
+    VERSION=0.4.1
+    
+    # path to the cached ShellCheck binary
+    BIN_PATH=~/.cabal/bin/shellcheck
+    
+    
+    # Installs the current version of ShellCheck
+    function install_shellcheck {
+      echo "Installing ShellCheck $VERSION"
+      cabal update --verbose=0
+      cabal install --verbose=0 shellcheck-$VERSION
+    }
+    
+    
+    function currently_installed_shellcheck_version {
+      $BIN_PATH -V | grep version: | cut -d: -f2 | awk '{print $1}'
+    }
+    
+    
+    if [ ! -f $BIN_PATH ]; then
+      echo "No ShellCheck found"
+      install_shellcheck
+    else
+      EXISTING_VERSION=$(currently_installed_shellcheck_version)
+      if [ "$VERSION" != "$EXISTING_VERSION" ]; then
+        echo "The latest version of ShellCheck is $VERSION, CircleCI has $EXISTING_VERSION. Upgrading..."
+        rm -rf $BIN_PATH
+        install_shellcheck
+      else
+        echo "Using cached ShellCheck $EXISTING_VERSION"
+      fi
+    fi
+    ```
+
 - Scripts
   - https://raw.githubusercontent.com/logentries/le_aws/master/install_le_aws.sh
   - https://github.com/coto/server-easy-install/blob/master/lib/core.sh
