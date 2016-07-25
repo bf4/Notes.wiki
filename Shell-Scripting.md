@@ -19,21 +19,9 @@ root_dir=`dirname "$abspath"`
   
 `MAIL` - Contains the path to the location where mail addressed to the user is stored.   
   
-`IFS` - Contains a string of characters which are used as word seperators in the command line. The string normally consists of the space, tab and the newline characters. To see them you will have to do an octal dump as follows:  
-  
+`IFS` - Contains a string of characters which are used as word seperators in the command line. The string normally consists of the space, tab and the newline characters. To see them you will have to do an octal dump as follows:  ```$ echo $IFS | od -bc```
 
-    
-    $ echo $IFS | od -bc
-
-  
-`PS1` and `PS2` - Primary and secondary prompts in bash. PS1 is set to `$` by default and PS2 is set to `>` . To see the secondary prompt, just run the command :  
-  
-
-    
-    $ ls |
-
-  
-... and press enter.  
+`PS1` and `PS2` - Primary and secondary prompts in bash. PS1 is set to `$` by default and PS2 is set to `>` . To see the secondary prompt, just run the command :  ```$ ls |```  ... and press enter.  
   
 `USER` - User login name.  
   
@@ -46,16 +34,17 @@ root_dir=`dirname "$abspath"`
 
   
   * The first line in your script must be `#!/bin/bash`  
-  * Before executing your script, you should make the script executable. You do it by using the following command:  
-  
-
-    
-    $ chmod ugo+x your_shell_script.sh
-
-  
-
+  * Before executing your script, you should make the script executable. You do it by using the following command:  ```$ chmod ugo+x your_shell_script.sh```
   * The name of your shell script must end with a `.sh` . This lets the user know that the file is a shell script. This is not compulsary but is the norm.
 
+### Special symbols used in BASH scripting
+  
+  * `$*` - This denotes all the parameters passed to the script at the time of its execution. Which includes `$1`, `$2` and so on.
+  * `$0` - Name of the shell script being executed.
+  * `$#` - Number of arguments specified in the command line.
+  * `$?` - Exit status of the last command.
+  * `$$` - contains the process ID of the current shell. You can use this parameter while giving unique names to any temporary files that you create at the time of execution of the shell.
+  
 ### Conditional statements
 
 'if' Statement example:  
@@ -286,15 +275,6 @@ Suppose you have a directory full of java files and you want to compile those. Y
 You can use wildcard expressions in your scripts.   
 Read [Regular Expressions Tutorial](http://www.aboutlinux.info/2006/01/learn-how-to-use-regular-expressions.html) to know more.
 
-  
-### Special symbols used in BASH scripting
-
-  
-  * `$*` - This denotes all the parameters passed to the script at the time of its execution. Which includes `$1`, `$2` and so on.
-  * `$0` - Name of the shell script being executed.
-  * `$#` - Number of arguments specified in the command line.
-  * `$?` - Exit status of the last command.
-    * `$$` - contains the process ID of the current shell. You can use this parameter while giving unique names to any temporary files that you create at the time of execution of the shell.
   
 ### The set and shift statements
 
