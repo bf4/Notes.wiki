@@ -626,6 +626,8 @@ Unix shell scripting resource @ [Shelldorado](http://www.shelldorado.com/)
   - https://github.com/mathiasbynens/dotfiles/issues/237
   -  http://www.cyberciti.biz/faq/find-large-files-linux/
   - http://stackoverflow.com/a/1371215
+- Crontab
+  - https://github.com/bf4/Notes/blob/d790c4c19e784c42f697ff9bb6e97d3c45bbbbd0/crontab.txt
 - Zsh
   - https://github.com/BlakeWilliams/dotfiles/blob/668acd6e8ebbd8844422ffbd63b6ad823330a27a/.zsh/aliases.zsh#L10-L13
   - https://github.com/jimeh/git-aware-prompt/blob/master/colors.sh
