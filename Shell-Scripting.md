@@ -42,29 +42,10 @@ root_dir=`dirname "$abspath"`
 `SHELL` - Determines the type of shell that the user sees on logging in.  
   
 
-
-To see what are the values held by the above environment variables, just do an `echo` of the name of the variable preceded with a `$`.
-
-  
-For example, if I do the following:  
-  
-
-    
-    $ echo $USER
-    ravi
-
-  
-... I get the value (My login name) which is stored in the environment variable `USER`.  
-  
-
-
 ### Some bash shell scripting rules
 
   
-
-
   * The first line in your script must be `#!/bin/bash`  
-... that is a `#` (Hash) followed by a `!` (bang) followed by the path of the shell. This line lets the environment know the file is a shell script and the location of the shell.
   * Before executing your script, you should make the script executable. You do it by using the following command:  
   
 
@@ -77,41 +58,7 @@ For example, if I do the following:
 
 ### Conditional statements
 
-#### 'if' Statement
-
-The 'if' statement evaluates a condition which accompanies its command line.  
-syntax:  
-  
-
-    
-    if condition_is_true
-    then
-       //execute commands
-    else
-      //execute commands
-    fi
-    
-
-  
-'if' condition also permits multi-way branching. That is you can evaluate more conditions if the previous condition fails.  
-  
-
-    
-    if condition_is_true
-    then
-       //execute commands
-    elif another_condition_is_true
-    then
-       //execute commands
-    else
-       //execute commands
-    fi
-    
-
-  
-Example :  
-  
-
+'if' Statement example:  
     
     if grep "aboutlinux" thisfile.html
     then
@@ -120,18 +67,12 @@ Example :
        echo "Sorry no luck!"
     fi
 
+if's companion - test. `test` is an internal feature of the shell. 'test' evaluates the condition placed on its right, and returns either a true or false exit status.
   
+### Operators
 
-
-#### if's companion - test
-
-  
-`test` is an internal feature of the shell. 'test' evaluates the condition placed on its right, and returns either a true or false exit status. For this purpose, 'test' uses certain operators to evaluate the condition. They are as follows:  
-  
 **Relational Operators**  
   
-
-
   * `-eq` - Equal to
   * `-lt` - Less than
   * `-gt` - Greater than
@@ -140,8 +81,6 @@ Example :
   
 **File related tests**  
   
-
-
   * `-f file` - True if file exists and is a regular file.
   * `-r file` - True if file exists and is readable.
   * `-w file` - True if file exists and is writable.
@@ -150,8 +89,6 @@ Example :
   * `-s file` - True if file exists and has a size greater than zero.
   
 **String tests**  
-  
-
 
   * `-n str` - True if string str is not a null string.
   * `-z str` - True if string str is a null string.
@@ -159,38 +96,26 @@ Example :
   * `str` - True if string str is assigned a value and is not null.
   * `str1 != str2` - True if both strings are unequal.
   * `-s file` - True if file exists and has a size greater than zero.
-Test also permits the checking of more than one expression in the same line.  
 
+Test also permits the checking of more than one expression in the same line.  
 
   * `-a` - Performs the AND function
   * `-o` - Performs the OR function
   
 **A few Example snippets of using test**  
-  
-
-    
+      
     test $d -eq 25 && echo $d
 
-  
-... which means, if the value in the variable d is equal to 25, print the value. Otherwise don't print anything.  
-  
-
+  ... which means, if the value in the variable d is equal to 25, print the value. Otherwise don't print anything.  
     
     test $s -lt 50 && do_something
-
-  
-
-    
+   
     if [ $d -eq 25 ]
     then
     echo $d
     fi
     
-
-  
-In the above example, I have used square brackets instead of the keyword test - which is another way of doing the same thing.  
-  
-
+In the above example, I have used *`square brackets` instead of the keyword `test`* - which is another way of doing the same thing.  
     
     if [ $str1 == $str2 ]
     then
@@ -207,8 +132,6 @@ In the above example, I have used square brackets instead of the keyword test - 
   
 **Things to remember while using test**  
   
-
-
   1. If you are using square brackets `[ ]` instead of `test`, then care should be taken to insert a space after the `[` and before the `]`.
   2. `test` is confined to integer values only. Decimal values are simply truncated.
   3. Do not use wildcards for testing string equality - they are expanded by the shell to match the files in your directory rather than the string.
@@ -217,8 +140,6 @@ In the above example, I have used square brackets instead of the keyword test - 
 
 Case statement is the second conditional offered by the shell.  
 Syntax:  
-  
-
     
     case expression in
     pattern1) //execute commands ;;
@@ -229,44 +150,7 @@ Syntax:
   
 The keywords here are in, case and esac. The ';;' is used as option terminators. The construct also uses ')' to delimit the pattern from the action.  
   
-  
-Example:  
-  
-
-    
-    ...
-    echo "Enter your option : "
-    read i;
-    
-    case $i in
-    1) ls -l ;;
-    2) ps -aux ;;
-    3) date ;;
-    4) who ;;
-    5) exit
-    esac
-
-  
-
-
-The last `case` option need not have `;;` but you can provide them if you want.
-
-  
-Here is another example:  
-  
-
-    
-    case `date |cut -d" " -f1` in
-    Mon) commands ;;
-    Tue) commands ;;
-    Wed) commands ;;
-    ...
-    esac
-
-  
-Case can also match more than one pattern with each option.You can also use shell wild-cards for matching patterns.  
-  
-
+  Case can also match more than one pattern with each option.You can also use shell wild-cards for matching patterns.  
     
     ...
     echo "Do you wish to continue? (y/n)"
@@ -280,17 +164,7 @@ Case can also match more than one pattern with each option.You can also use shel
     *) echo "Invalid command"
     esac
 
-  
-In the above case, if you enter YeS, YES,yEs and any of its combinations, it will be matched.  
-  
-This brings us to the end of conditional statements.  
-  
-
-
 ### Looping Statements
-
-  
-
 
 #### while loop
 
@@ -413,40 +287,15 @@ You can use wildcard expressions in your scripts.
 Read [Regular Expressions Tutorial](http://www.aboutlinux.info/2006/01/learn-how-to-use-regular-expressions.html) to know more.
 
   
-
-
 ### Special symbols used in BASH scripting
 
   
-
-
   * `$*` - This denotes all the parameters passed to the script at the time of its execution. Which includes `$1`, `$2` and so on.
   * `$0` - Name of the shell script being executed.
   * `$#` - Number of arguments specified in the command line.
   * `$?` - Exit status of the last command.
+    * `$$` - contains the process ID of the current shell. You can use this parameter while giving unique names to any temporary files that you create at the time of execution of the shell.
   
-The above symbols are known as positional parameters. Let me explain the positional parameters with the aid of an example.   
-  
-Suppose I have a shell script called my_script.sh . Now I execute this script in the command line as follows :  
-  
-
-    
-    $ ./my_script.sh linux is a robust OS
-
-  
-... as you can see above, I have passed 5 parameters to the script. In this scenario, the values of the positional parameters are as follows:  
-
-
-  * `$*` - will contain the values 'linux','is','a','robust','OS'.
-  * `$0` - will contain the value `my_script.sh` - the name of the script being executed.
-  * `$#` - contains the value 5 - the total number of parameters.
-  * `$$` - contains the process ID of the current shell. You can use this parameter while giving unique names to any temporary files that you create at the time of execution of the shell.
-  * `$1` - contains the value 'linux'
-  * `$2` - contains the value 'is'
-... and so on.  
-  
-
-
 ### The set and shift statements
 
 `set` - Lets you associate values with these positional parameters .  
@@ -520,24 +369,23 @@ An example -
   
 Every command returns a value after execution. This value is called the exit status or return value of the command. A command is said to be `true` if it executes successfully, and `false` if it fails. This can be checked in the script using the `$?` positional parameter.  
   
+## Data structures
 
-
-### Resources for more detailed study of the BASH command
-
-  
-Linux Shell Scripting Tutorial @ [Cyberciti.biz](http://bash.cyberciti.biz/guide/Main_Page)  
-Introduction to BASH Programming @ [Tldp.org](http://www.tldp.org/HOWTO/Bash-Prog-Intro-HOWTO.html)  
-BASH FAQ @ [Greg's Wiki](http://mywiki.wooledge.org/BashFAQ?action=show&redirect=BashFaq)  
-BASH Pitfalls @ [Greg's Wiki](http://mywiki.wooledge.org/BashPitfalls)  
-Unix shell scripting resource @ [Shelldorado](http://www.shelldorado.com/)  
+- http://www.artificialworlds.net/blog/2012/10/17/bash-associative-array-examples/
+- http://wiki.bash-hackers.org/syntax/arrays
+- bash4 and osx https://blog.bennycornelissen.nl/bash-4-x-on-osx-the-bash-that-apple-wont-ship/
 
 ## Sources
 
+- Linux Shell Scripting Tutorial @ [Cyberciti.biz](http://bash.cyberciti.biz/guide/Main_Page)  
+- Introduction to BASH Programming @ [Tldp.org](http://www.tldp.org/HOWTO/Bash-Prog-Intro-HOWTO.html)  
+- BASH FAQ @ [Greg's Wiki](http://mywiki.wooledge.org/BashFAQ?action=show&redirect=BashFaq)  
+- BASH Pitfalls @ [Greg's Wiki](http://mywiki.wooledge.org/BashPitfalls)  
+- Unix shell scripting resource @ [Shelldorado](http://www.shelldorado.com/)  
+  - http://www.shelldorado.com/goodcoding/cmdargs.html
 - http://www.aboutlinux.info/2005/10/10-seconds-guide-to-bash-shell.html
-- http://mywiki.wooledge.org/BashPitfalls
 - http://www.catonmat.net/blog/the-definitive-guide-to-bash-command-line-history/
   - http://www.catonmat.net/download/bash-history-cheat-sheet.txt
-- http://www.shelldorado.com/goodcoding/cmdargs.html
 - https://stackoverflow.com/questions/11456403/stop-shell-wildcard-character-expansion
 - https://stackoverflow.com/questions/6499486/how-to-mark-an-array-in-posix-sh
 - https://github.com/makefu/array/blob/master/array
