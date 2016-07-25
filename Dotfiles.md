@@ -20,6 +20,7 @@
 - https://github.com/eileencodes/dotfiles/blob/master/.bash_profile
 - https://sanctum.geek.nz/cgit/dotfiles.git/tree/bash/bashrc
 - https://github.com/companygardener/dotfiles/blob/b76d3a83f46b3d70e7d75573e2fc5728730f9c38/home/bashrc
+- https://github.com/mathiasbynens/dotfiles/
 - https://github.com/MattMSumner/dotfiles
 - https://github.com/BlakeWilliams/dotfiles
 - https://github.com/benrady/learnjs/blob/master/sspa
