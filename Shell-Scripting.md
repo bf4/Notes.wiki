@@ -199,6 +199,159 @@ Handling `-p` style commandline flags
 - http://wiki.bash-hackers.org/howto/getopts_tutorial
 - https://stackoverflow.com/questions/192249/how-do-i-parse-command-line-arguments-in-bash
 
+example cli parsing
+
+
+```bash
+# Usage info
+show_help() {
+  cat << EOF
+Usage: ${0##*/} [-a -b] [args]
+
+  -a        action a
+  -b        action b
+
+General purpose
+
+When -a is set, it...
+
+When -b is set, it...
+
+Logs script start and end to STDERR
+Logs artifacts to STDOUT
+
+Dependencies:
+  Requires aws-cli >= 1.7.3
+
+Configuration, environment:
+ Required:
+ \$SCRIPT_VAR1
+
+ Optional:
+ \$AWS_CLI_BIN
+EOF
+}
+
+######################## Logging functions ####################################
+###############################################################################
+logstamp() {
+  # http://unix.stackexchange.com/a/162615
+  if [ "$(uname)" = Linux ]; then
+    printf "[%s]" "$(TZ='America/Chicago' date +'%Y-%m-%d %H:%M:%S.%N')"
+  else
+    printf "[%s]" "$(TZ='America/Chicago' date +'%Y-%m-%d %H:%M:%S')"
+  fi
+}
+# Easy way to sending all debug info to STDERR
+echoerr()  { printf "%s\n" "$*" >&2; }
+printferr() { printf "%s" "$*" >&2; }
+
+
+######################## Configuration ########################################
+###############################################################################
+exit_status=0
+AWS_CLI_BIN="${AWS_CLI_BIN:-/usr/local/bin/aws}" # Always use absolute paths to executables
+DATESTAMP="${DATESTAMP:-$(date +'%Y-%m-%d')}"
+
+### CLI options
+OPTIND=1 # Reset is necessary if getopts was used previously in the script.  It is a good idea to make this local in a function.
+# It understands -- as the option terminator and more generally makes sure, options are parsed like for any standard command.
+backup_type=""
+while getopts "ab" opt; do
+  case "$opt" in
+    h)
+      show_help >&2
+      exit 0
+      ;;
+    a)  action=make_toast
+      ;;
+    b)  action=eat_toast
+      ;;
+    '?')
+      show_help >&2
+      exit 1
+      ;;
+  esac
+done
+if [ "$action" = "" ]; then show_help >&2; exit 1; fi
+shift "$((OPTIND-1))" # Shift off the options and optional --.
+if [ -z "$1" ]; then
+  setting1="some_default"
+else
+  setting1="$1"
+  shift
+fi
+
+#################### Check dependencies #######################################
+###############################################################################
+if [ -z "$SCRIPT_VAR1" ]; then
+  echoerr "$(logstamp) Missing \$SCRIPT_VAR1. Cannot continue"
+  exit 1
+fi
+
+$AWS_CLI_BIN s3 cp help | grep -q 'stream'
+if [[ $? -ne 0 ]]; then
+  echoerr "$(logstamp) AWS CLI does not support streaming.  You must update it"
+  exit 1
+fi
+
+#################### Functions ################################################
+###############################################################################
+make_toast() {
+  echoerr 'making toast'
+  true
+}
+eat_toast() {
+  echoerr 'eating toast'
+  true
+}
+
+#################### Main #####################################################
+###############################################################################
+if [[ "$action" = "make_toast" ]]; then
+  echoerr "$(logstamp) MAKING TOAST START: ${setting1}"
+  echoerr
+  echoerr
+
+  declare -A ingredients # Associative array. Requires bash >= 4
+  # bug in shellcheck <= 0.4.4, see https://github.com/koalaman/shellcheck/issues/359#issuecomment-228409453
+  ingredients=(
+    [bread]="Challah is best"
+    [butter]="Butter or margarine"
+  )
+  for ingredient in "${!ingredients[@]}"; do
+    ingredient_notes="${ingredients[$ingredient]}"
+    echoerr "Using ${ingredient}: ${ingredient_notes}"
+  done
+
+  make_toast
+  exit_status+=$?
+
+  echoerr "$(logstamp) MAKING TOAST END: ${setting1}=${exit_status}"
+elif [[ "$action" = "eat_toast" ]]; then
+  echoerr "$(logstamp) EATING TOAST START: ${setting1}"
+  echoerr
+  echoerr
+
+  MADE_TOAST_DAYS_AGO="${MADE_TOAST_DAYS_AGO:-2}"
+
+  # http://unix.stackexchange.com/a/162615
+  if [ "$(uname)" = Linux ]; then
+    toast_made_at=$(TZ='America/Chicago' date "--date=${MADE_TOAST_DAYS_AGO} days ago" +'%Y-%m-%d')
+  else
+    toast_made_at=$(TZ='America/Chicago' date "-v-${MADE_TOAST_DAYS_AGO}d" +'%Y-%m-%d')
+  fi
+
+  eat_toast
+  exit_status+=$?
+
+  echoerr "$(logstamp) EATING TOAST END: ${setting1}=${exit_status}"
+fi
+
+# output result to STDOUT for post processing
+echo "${setting1}"
+exit "$exit_status"
+```
 
 #### Case statement
 
