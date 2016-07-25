@@ -127,19 +127,7 @@ In the above example, I have used *`square brackets` instead of the keyword `tes
 
 #### Case statement
 
-Case statement is the second conditional offered by the shell.  
-Syntax:  
-    
-    case expression in
-    pattern1) //execute commands ;;
-    pattern2) //execute commands ;;
-    ...
-    esac
-
-  
-The keywords here are in, case and esac. The ';;' is used as option terminators. The construct also uses ')' to delimit the pattern from the action.  
-  
-  Case can also match more than one pattern with each option.You can also use shell wild-cards for matching patterns.  
+Case can match more than one pattern with each option. You can also use shell wild-cards for matching patterns.  
     
     ...
     echo "Do you wish to continue? (y/n)"
@@ -159,18 +147,6 @@ The keywords here are in, case and esac. The ';;' is used as option terminators.
 
   
 `while` loop syntax -  
-  
-
-    
-    while condition_is_true
-    do
-       //execute commands
-    done
-
-  
-Example:  
-  
-
     
     while [ $num -gt 100 ]
     do
@@ -178,42 +154,16 @@ Example:
     done
 
   
-
-    
-    while :
-    do
-       //execute some commands
-    done
-
-  
-The above code implements a infinite loop. You could also write 'while true' instead of 'while :' .  
-Here I would like to introduce two keywords with respect to looping conditionals. They are _break_ and _continue_.  
-  
 `break` - This keyword causes control to break out of the loop.  
   
 `continue` - This keyword will suspend the execution of all statements following it and switches control to the top of the loop for the next iteration.  
-  
-
 
 #### until loop
 
-  
 `until` complements `while` construct in the sense that the loop body here is executed repeatedly as long as the condition remains false.  
   
-Syntax:  
+Syntax Example:  
   
-
-    
-    until false
-    do
-       //execute commands
-    done
-
-  
-Example:  
-  
-
-    
     ...
     until [ -r myfile ]
     do
@@ -222,46 +172,16 @@ Example:
 
   
 The above code is executed repeatedly until the file myfile can be read.  
-  
-
 
 #### for loop
 
   
-`for` loop syntax :  
-  
-
-    
-    for variable in list
-    do
-       //execute commands
-    done
-
-  
-Example:  
-  
-
-    
-    ...
-    for x in 1 2 3 4 5
-    do
-       echo "The value of x is $x";
-    done
-
-  
-Here the list contains 5 numbers 1 to 5. Here is another example:  
-  
-
+`for` loop syntax example:  
     
     for var in $PATH $MAIL $HOME
     do
        echo $var
     done
-
-  
-Suppose you have a directory full of java files and you want to compile those. You can write a script like this:  
-  
-
     
     ...
     for file in *.java
@@ -270,62 +190,36 @@ Suppose you have a directory full of java files and you want to compile those. Y
     done
 
   
-
-
 You can use wildcard expressions in your scripts.   
 Read [Regular Expressions Tutorial](http://www.aboutlinux.info/2006/01/learn-how-to-use-regular-expressions.html) to know more.
-
   
 ### The set and shift statements
 
 `set` - Lets you associate values with these positional parameters .  
   
-For example, try this:  
-  
-
+For example:  
     
-    $ set `date`
-    $ echo $1
-    $ echo $*
-    $ echo $#
-    $ echo $2
+    $ set `date` # Mon Jul 25 10:38:18 CDT 2016
+    $ echo $1 #=> Mon
+    $ echo $* #=> Mon
+    $ echo $# #=> 6
+    $ echo $2 #=> Jul
 
   
 `shift` - transfers the contents of a positional parameter to its immediate lower numbered one. This goes on as many times it is called.  
-  
-Example :  
-  
-
-    
-    $ set `date`
-    $ echo $1 $2 $3
+      
+    $ set `date` # Mon Jul 25 10:38:18 CDT 2016
+    $ echo $1 $2 $3  #=> Mon Jul 25
     $ shift
-    $ echo $1 $2 $3
+    $ echo $1 $2 $3  #=> Jul 25 10:38:18
     $ shift
-    $ echo $1 $2 $3
+    $ echo $1 $2 $3  #=> 25 10:38:18 CDT
 
-  
-To see the process Id of the current shell, try this:  
-  
+To see the process Id of the current shell:   ```echo $$ #=> 2667```
 
-    
-    $ echo $$
-    2667
-
-  
-Validate that it is the same value by executing the following command:  
-  
-
-    
-    $ ps -f |grep bash
-
-  
-
+Validate that it is the same value by executing the following command: ```ps -f |grep bash```
 
 ### Make your BASH shell script interactive
-
-  
-
 
 #### read statement
 
@@ -444,6 +338,7 @@ Every command returns a value after execution. This value is called the exit sta
   - https://github.com/kward/shunit2/tree/master/source/2.1/doc
   - http://ngauthier.com/2012/02/quick-tests-with-bash.html
   - http://www.shellcheck.net/
+    - https://github.com/koalaman/shellcheck#gallery-of-bad-code
     - `bin/test`    
     ```bash
     #!/usr/bin/env bash
