@@ -606,6 +606,7 @@ Unix shell scripting resource @ [Shelldorado](http://www.shelldorado.com/)
   -  https://github.com/magicmonty/bash-git-prompt#prompt-structure
   - http://www.mechanicalkeys.com/files/os/notes/tm.html
   -  https://github.com/livingsocial/ls-pair/blob/master/cheat_sheets/tmux%20cheat%20sheet.md
+  - https://raw.githubusercontent.com/bf4/Notes/c8bf568f522cbc3a5baa4dfa67d2b2cd2408f6cb/notes.md
 
 ## Other
 
