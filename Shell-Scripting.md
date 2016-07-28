@@ -514,6 +514,7 @@ Every command returns a value after execution. This value is called the exit sta
 - http://stackoverflow.com/questions/2013547/assigning-default-values-to-shell-variables-with-a-single-command-in-bash
 - http://radar.oreilly.com/2011/04/data-hand-tools.html
 - https://www.ivarch.com/programs/pv.shtml
+- http://multithreaded.stitchfix.com/blog/2015/04/09/stitch-fix-heart-unix/
 
 ## Other
 
