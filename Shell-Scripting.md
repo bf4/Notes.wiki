@@ -449,6 +449,8 @@ Validate that it is the same value by executing the following command: ```ps -f 
 
 ### Make your BASH shell script interactive
 
+For more information, read about TTY http://www.linusakesson.net/programming/tty/
+
 #### read statement
 
   
