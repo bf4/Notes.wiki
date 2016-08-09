@@ -479,6 +479,11 @@ Every command returns a value after execution. This value is called the exit sta
 - http://wiki.bash-hackers.org/syntax/arrays
 - bash4 and osx https://blog.bennycornelissen.nl/bash-4-x-on-osx-the-bash-that-apple-wont-ship/
 
+## Bashisms
+
+- http://mywiki.wooledge.org/Bashism
+- https://www.gnu.org/software/bash/manual/bashref.html#Bash-POSIX-Mode
+
 ## Sources
 
 - Linux Shell Scripting Tutorial @ [Cyberciti.biz](http://bash.cyberciti.biz/guide/Main_Page)  
@@ -490,6 +495,9 @@ Every command returns a value after execution. This value is called the exit sta
 - http://www.aboutlinux.info/2005/10/10-seconds-guide-to-bash-shell.html
 - http://www.catonmat.net/blog/the-definitive-guide-to-bash-command-line-history/
   - http://www.catonmat.net/download/bash-history-cheat-sheet.txt
+  - - https://github.com/Bash-it/bash-it/blob/master/lib/history.bash
+- https://www.gnu.org/software/bash/manual/bashref.html#Bash-Variables
+- https://www.gnu.org/software/bash/manual/bashref.html#Bash-Startup-Files
 - https://stackoverflow.com/questions/11456403/stop-shell-wildcard-character-expansion
 - https://stackoverflow.com/questions/6499486/how-to-mark-an-array-in-posix-sh
 - https://github.com/makefu/array/blob/master/array
@@ -634,8 +642,9 @@ Every command returns a value after execution. This value is called the exit sta
   - http://pricees.github.io/2014/03/25/ssh-forwarding-the-parts-that-i-keep-forgetting/
   - http://stackoverflow.com/a/1371215
   - https://github.com/mathiasbynens/dotfiles/issues/237
-  -  http://www.cyberciti.biz/faq/find-large-files-linux/
+  - http://www.cyberciti.biz/faq/find-large-files-linux/
   - http://stackoverflow.com/a/1371215
+  - https://github.com/X1011/git-directory-deploy/blob/master/deploy.sh
 - [[Dotfiles]]]
 - Crontab
   - https://github.com/bf4/Notes/blob/d790c4c19e784c42f697ff9bb6e97d3c45bbbbd0/crontab.txt
