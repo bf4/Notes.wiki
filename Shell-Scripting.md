@@ -472,8 +472,15 @@ An example -
 ### Exit status of the last command
 
   
-Every command returns a value after execution. This value is called the exit status or return value of the command. A command is said to be `true` if it executes successfully, and `false` if it fails. This can be checked in the script using the `$?` positional parameter.  
-  
+Every command returns a value after execution. This value is called the exit status or return value of the command. A command is said to be `true` if it executes successfully, and `false` if it fails. This can be checked in the script using the `$?` positional parameter.
+
+### Exit codes
+
+[Quoting](https://pragprog.com/book/dccar2/build-awesome-command-line-applications-in-ruby-2): 
+> FreeBSD has a list of recommendations in the man page for sysexits, available at http:/www.freebsd.org/cgi/man.cgi?query=sysexits&sektion=3 (or by running `man 3 sysexits` on any FreeBSD system). 
+> For example, it recommends using the value `64` for a problem parsing the command line and using `77` for a lack of permission to access a resource.
+> The GNU Project provides some less-specific recommendations, available at http:/www.gnu.org/software/libc/manual/html_node/Exit-Status.html. Among their recommendations are to reserve numbers greater than `128` for special purposes and not to use the number of failures as the exit code.
+
 ## Data structures
 
 - http://www.artificialworlds.net/blog/2012/10/17/bash-associative-array-examples/
