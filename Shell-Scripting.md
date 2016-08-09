@@ -198,6 +198,7 @@ Handling `-p` style commandline flags
 - http://mywiki.wooledge.org/BashFAQ/035#getopts
 - http://wiki.bash-hackers.org/howto/getopts_tutorial
 - https://stackoverflow.com/questions/192249/how-do-i-parse-command-line-arguments-in-bash
+- version without `getopt` https://github.com/X1011/git-directory-deploy/blob/e37ac94cda4bfc5773c0f01d89d8c875a21ab4f9/deploy.sh#L5-L88
 
 example cli parsing
 
