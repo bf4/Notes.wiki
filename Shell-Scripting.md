@@ -490,6 +490,14 @@ Every command returns a value after execution. This value is called the exit sta
 - http://wiki.bash-hackers.org/syntax/arrays
 - bash4 and osx https://blog.bennycornelissen.nl/bash-4-x-on-osx-the-bash-that-apple-wont-ship/
 
+## Signals
+
+- http:/en.wikipedia.org/wiki/Signal_(computing)
+
+> `SIGINT` is sent by CTRL-C as well as by the kill command. For a long-running process, you should also trap `SIGABRT` and `SIGQUIT`, since those two signals, along with `SIGINT`, could be used to attempt to shut down your app.
+
+- https://github.com/ged/sysexits/blob/11eac5b8547f5dd2164aaa9e33363b1efecfdf50/lib/sysexits.rb#L84 [2](https://bitbucket.org/ged/sysexits/src/fceed90336a35b7f5245d46def8eae7d1f4c684c/lib/sysexits.rb?at=default&fileviewer=file-view-default)
+
 ## Bashisms
 
 - http://mywiki.wooledge.org/Bashism
