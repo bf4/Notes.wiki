@@ -47,6 +47,7 @@
 
 ## Other
 
+- https://github.com/webpro/awesome-dotfiles
 - Zsh
   - https://github.com/BlakeWilliams/dotfiles/blob/668acd6e8ebbd8844422ffbd63b6ad823330a27a/.zsh/aliases.zsh#L10-L13
   - https://github.com/jimeh/git-aware-prompt/blob/master/colors.sh
