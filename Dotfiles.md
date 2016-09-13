@@ -30,6 +30,12 @@
 - https://github.com/rafaelfranca/dotfiles/blob/master/mac.sh
 - https://github.com/bedrock-env/bedrock/blob/master/bin/git-wtf
 - Emoji https://github.com/spicycode/dotfiles/commit/14adbda5140d138e3550976d982d30c4b647b0f4
+- login https://tiswww.case.edu/php/chet/bash/FAQ
+- https://www.gnu.org/software/bash/manual/bashref.html#Bash-Startup-Files
+- https://github.com/Bash-it/bash-it/blob/master/lib/history.bash
+- https://github.com/bf4/dotfiles/blob/master/brew.sh
+- https://github.com/kdeldycke/dotfiles
+
 - mine
   - https://github.com/bf4/dotfiles/commit/ea0768f2e60a58543fe1ca8e545c33488607b06e
   - https://github.com/bf4/dotfiles/blob/62cbbb8af2d77b2bb813ef3502b12bba1924091a/functions.bash
