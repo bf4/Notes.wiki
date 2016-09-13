@@ -531,6 +531,13 @@ Every command returns a value after execution. This value is called the exit sta
 - https://github.com/ruby/ruby/blob/trunk/sample/optparse/subcommand.rb
 - https://www.linuxjournal.com/content/parsing-rss-news-feed-bash-script
 - https://github.com/rhoit/2048
+- http://datascienceatthecommandline.com/#tools
+- login https://tiswww.case.edu/php/chet/bash/FAQ
+- https://www.gnu.org/software/bash/manual/bashref.html#Bash-Startup-Files
+- https://github.com/Bash-it/bash-it/blob/master/lib/history.bash
+- https://github.com/bf4/dotfiles/blob/master/brew.sh
+- https://github.com/kdeldycke/dotfiles
+- http://redsymbol.net/articles/unofficial-bash-strict-mode/
 - http://www.aosabook.org/en/bash.html
 - http://wayback.archive.org/web/20130218012937/http://www.civet.ws/2013/02/getting-started-configuring-bashzsh
 - https://www.ibm.com/developerworks/linux/library/l-bash/index.html
@@ -544,6 +551,9 @@ Every command returns a value after execution. This value is called the exit sta
 - http://radar.oreilly.com/2011/04/data-hand-tools.html
 - https://www.ivarch.com/programs/pv.shtml
 - http://multithreaded.stitchfix.com/blog/2015/04/09/stitch-fix-heart-unix/
+- http://redsymbol.net/articles/bash-exit-traps/
+style
+- https://google.github.io/styleguide/shell.xml
 
 ## Other
 
@@ -664,6 +674,12 @@ Every command returns a value after execution. This value is called the exit sta
   - http://www.cyberciti.biz/faq/find-large-files-linux/
   - http://stackoverflow.com/a/1371215
   - https://github.com/X1011/git-directory-deploy/blob/master/deploy.sh
+  - https://github.com/glenpike/npm-g_nosudo/blob/master/npm-g-nosudo.sh
+  - https://github.com/X1011/git-directory-deploy/blob/e37ac94cda4bfc5773c0f01d89d8c875a21ab4f9/deploy.sh#L5-L88
+    - hugo bloggig platform
+     - https://github.com/KevinGreene/surrealanalysis.com/blob/master/ci-install-hugo.sh
+     - https://github.com/KevinGreene/surrealanalysis.com/blob/master/circle.yml
+     - https://gohugo.io/tutorials/github-pages-blog/
 - [[Dotfiles]]]
 - Crontab
   - https://github.com/bf4/Notes/blob/d790c4c19e784c42f697ff9bb6e97d3c45bbbbd0/crontab.txt
