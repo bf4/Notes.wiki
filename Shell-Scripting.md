@@ -503,6 +503,26 @@ Every command returns a value after execution. This value is called the exit sta
 - http://mywiki.wooledge.org/Bashism
 - https://www.gnu.org/software/bash/manual/bashref.html#Bash-POSIX-Mode
 
+## Usage
+
+```bash
+#!/usr/bin/env bash
+# Usage: websize <URL>
+#
+# Downloads a web page including assets and displays the total size downloaded.
+# Note: doesn't take possible compression into account.
+# from https://github.com/mislav/dotfiles/blob/370154a5adc482afd89606c126bcd18df2560013/bin/websize
+# print comments here as usage
+set -e
+
+[[ -z $1 ]] && abort=1 || abort=0
+
+if [[ $abort -gt 0 || $1 = "-h" || $1 = "--help" ]]; then
+  sed -ne '/^#/!q;s/.\{1,2\}//;1d;p' < "$0" >&$((abort+1))
+  exit $abort
+fi
+```
+
 ## Sources
 
 - Linux Shell Scripting Tutorial @ [Cyberciti.biz](http://bash.cyberciti.biz/guide/Main_Page)  
@@ -675,6 +695,17 @@ style
      - https://github.com/KevinGreene/surrealanalysis.com/blob/master/ci-install-hugo.sh
      - https://github.com/KevinGreene/surrealanalysis.com/blob/master/circle.yml
      - https://gohugo.io/tutorials/github-pages-blog/
+  - mislav
+    - https://github.com/mislav/dotfiles/blob/370154a5adc482afd89606c126bcd18df2560013/bin/git-sync
+    - http://mislav.net/2013/07/control-maps/
+      - http://unix.stackexchange.com/questions/12107/how-to-unfreeze-after-accidentally-pressing-ctrl-s-in-a-terminal/12146#12146
+    - http://mislav.net/2011/12/vim-revisited/
+    - http://mislav.net/2014/02/hidden-documentation/ http://mislav.net/2010/07/git-tips/
+    - http://mislav.net/2012/01/special-chars/
+    - http://mislav.net/2011/06/ruby-verbose-mode/
+    - http://mislav.net/2010/05/ruby-grep/
+    - http://mislav.net/js/c-is-for-cookie/
+    - http://mislav.net/rails/branching-the-database-along-with-your-code/
 - [[Dotfiles]]]
 - Crontab
   - https://github.com/bf4/Notes/blob/d790c4c19e784c42f697ff9bb6e97d3c45bbbbd0/crontab.txt
