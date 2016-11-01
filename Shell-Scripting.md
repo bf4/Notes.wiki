@@ -498,13 +498,12 @@ Every command returns a value after execution. This value is called the exit sta
 
 - https://github.com/ged/sysexits/blob/11eac5b8547f5dd2164aaa9e33363b1efecfdf50/lib/sysexits.rb#L84 [2](https://bitbucket.org/ged/sysexits/src/fceed90336a35b7f5245d46def8eae7d1f4c684c/lib/sysexits.rb?at=default&fileviewer=file-view-default)
 - Bash pseudo-signals https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#Bourne-Shell-Builtins
-- http://redsymbol.net/articles/bash-exit-traps/
+- http://redsymbol.net/articles/bash-exit-traps/ for using `EXIT` (or prefer `trap finish TERM INT http://unix.stackexchange.com/a/149093 )
     ```bash
 function finish {
   # Your cleanup code here
 }
 trap finish EXIT
-# trap finish TERM INT # http://unix.stackexchange.com/a/149093
     ```
 - http://stackoverflow.com/a/4384381
     ```bash
