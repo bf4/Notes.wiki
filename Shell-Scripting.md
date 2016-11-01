@@ -504,10 +504,12 @@ function finish {
   # Your cleanup code here
 }
 trap finish EXIT
+# trap finish TERM INT # http://unix.stackexchange.com/a/149093
     ```
 - http://stackoverflow.com/a/4384381
     ```bash
-# If you want to be able to handle an error instead of blindly exiting, instead of using set -e, use a trap on the ERR pseudo signal.
+# If you want to be able to handle an error instead of blindly exiting, 
+# instead of using set -e, use a trap on the ERR pseudo signal.
 
 #!/bin/bash
 f () {
