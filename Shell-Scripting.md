@@ -497,13 +497,58 @@ Every command returns a value after execution. This value is called the exit sta
 > `SIGINT` is sent by CTRL-C as well as by the kill command. For a long-running process, you should also trap `SIGABRT` and `SIGQUIT`, since those two signals, along with `SIGINT`, could be used to attempt to shut down your app.
 
 - https://github.com/ged/sysexits/blob/11eac5b8547f5dd2164aaa9e33363b1efecfdf50/lib/sysexits.rb#L84 [2](https://bitbucket.org/ged/sysexits/src/fceed90336a35b7f5245d46def8eae7d1f4c684c/lib/sysexits.rb?at=default&fileviewer=file-view-default)
+- Bash pseudo-signals https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#Bourne-Shell-Builtins
+- http://stackoverflow.com/a/4384381
+    ```bash
+# If you want to be able to handle an error instead of blindly exiting, instead of using set -e, use a trap on the ERR pseudo signal.
+
+#!/bin/bash
+f () {
+    errcode=$? # save the exit code as the first thing done in the trap function
+    echo "error $errorcode"
+    echo "the command executing at the time of the error was"
+    echo "$BASH_COMMAND"
+    echo "on line ${BASH_LINENO[0]}"
+    # do some error handling, cleanup, logging, notification
+    # $BASH_COMMAND contains the command that was being executed at the time of the trap
+    # ${BASH_LINENO[0]} contains the line number in the script of that command
+    # exit the script or return to try again, etc.
+    exit $errcode  # or use some other value or do return instead
+}
+trap f ERR
+# do some stuff
+false # returns 1 so it triggers the trap
+    ```
+- Signals examples https://gist.github.com/bf4/b50e62678f2305bfdd707901cb91a3f9
+    ```bash
+    errtrap()
+{
+  errcode=$?
+  echo "error line $1: command exited with status $errcode."
+}
+
+trap 'errtrap $LINENO' ERR
+
+failure() { return 1; }
+success() { echo "success: bash function .."; return 0; }
+
+while true; do
+  sleep 1
+  if [ $(($RANDOM%2)) -eq 1 ]; then
+    failure
+  else
+    success
+  fi
+  sl > /dev/null 2>&1 #external command
+done
+   ```
 
 ## Bashisms
 
 - http://mywiki.wooledge.org/Bashism
 - https://www.gnu.org/software/bash/manual/bashref.html#Bash-POSIX-Mode
 
-## Usage
+## Script Usage Instructions from Comments
 
 ```bash
 #!/usr/bin/env bash
