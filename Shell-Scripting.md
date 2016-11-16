@@ -625,9 +625,18 @@ style
 
 ## Other
 
+- https://stackoverflow.com/questions/78497/design-patterns-or-best-practices-for-shell-scripts/739034#739034
+- https://quickshiftin.com/blog/2014/01/template-method-pattern-bash/
 - Testing
   - https://github.com/jimeh/stub.sh
-  - https://github.com/rockymadden/circleci-cli/blob/master/test/unit/help.bats
+  - https://testanything.org/
+    - https://github.com/jasonkarns/bats-mock
+    - https://github.com/git/git/blob/master/t/test-lib.sh
+    - https://github.com/illusori/bash-tap
+    - https://github.com/rockymadden/circleci-cli/blob/master/test/unit/help.bats
+    - https://gist.github.com/jimeh/5886795
+  - https://stackoverflow.com/questions/1315624/bash-and-test-driven-development
+  - https://github.com/akesterson/shunit#shunit-vs-shunit2
   - https://github.com/kward/shunit2/tree/master/source/2.1/doc
   - http://ngauthier.com/2012/02/quick-tests-with-bash.html
   - http://www.shellcheck.net/
@@ -760,5 +769,9 @@ style
     - http://mislav.net/js/c-is-for-cookie/
     - http://mislav.net/rails/branching-the-database-along-with-your-code/
 - [[Dotfiles]]]
+  - https://github.com/peterpme/dotfiles/blob/dc0fc87b17e253b87ae1b7e221a9d255c03c5206/.ssh/config
 - Crontab
   - https://github.com/bf4/Notes/blob/d790c4c19e784c42f697ff9bb6e97d3c45bbbbd0/crontab.txt
+- Other
+  - https://github.com/mrzool/bash-sensible
+  - https://github.com/mrzool/unix-as-ide
