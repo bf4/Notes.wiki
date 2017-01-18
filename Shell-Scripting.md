@@ -635,6 +635,7 @@ style
     - https://github.com/illusori/bash-tap
     - https://github.com/rockymadden/circleci-cli/blob/master/test/unit/help.bats
     - https://gist.github.com/jimeh/5886795
+    - https://github.com/creationix/nvm/pull/601/files
   - https://stackoverflow.com/questions/1315624/bash-and-test-driven-development
   - https://github.com/akesterson/shunit#shunit-vs-shunit2
   - https://github.com/kward/shunit2/tree/master/source/2.1/doc
