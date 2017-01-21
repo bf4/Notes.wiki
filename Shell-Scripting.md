@@ -10,6 +10,19 @@ abspath="$(cd "${0%/*}" 2>/dev/null; echo "$PWD"/"${0##*/}")"
 root_dir=`dirname "$abspath"`
 ```
 
+`set` Options http://www.tldp.org/LDP/abs/html/options.html
+
+```
+-e	errexit	Abort script at first error, when a command exits with non-zero status (except in until or while loops, if-tests, list constructs)
+-o Option-Name	(none)	Invoke the Option-Name option
+-o pipefail	pipe failure	Causes a pipeline to return the exit status of the last command in the pipe that returned a non-zero return value.
+-u	nounset	Attempt to use undefined variable outputs error message, and forces an exit
+-v	verbose	Print each command to stdout before executing it
+-x	xtrace	Similar to -v, but expands commands
+-	(none)	End of options flag. All other arguments are positional parameters.
+--	(none)	Unset positional parameters. If arguments given (-- arg1 arg2), positional parameters set to arguments.
+```
+
 ### Common environment variables
 
   
@@ -496,6 +509,7 @@ Every command returns a value after execution. This value is called the exit sta
 
 > `SIGINT` is sent by CTRL-C as well as by the kill command. For a long-running process, you should also trap `SIGABRT` and `SIGQUIT`, since those two signals, along with `SIGINT`, could be used to attempt to shut down your app.
 
+- http://www.tldp.org/LDP/abs/html/debugging.html
 - https://github.com/ged/sysexits/blob/11eac5b8547f5dd2164aaa9e33363b1efecfdf50/lib/sysexits.rb#L84 [2](https://bitbucket.org/ged/sysexits/src/fceed90336a35b7f5245d46def8eae7d1f4c684c/lib/sysexits.rb?at=default&fileviewer=file-view-default)
 - Bash pseudo-signals https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#Bourne-Shell-Builtins
 - http://redsymbol.net/articles/bash-exit-traps/ for using `EXIT` (or prefer `trap finish TERM INT http://unix.stackexchange.com/a/149093 )
