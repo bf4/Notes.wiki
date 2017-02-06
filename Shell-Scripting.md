@@ -16,7 +16,7 @@ root_dir=`dirname "$abspath"`
 -e	errexit	Abort script at first error, when a command exits with non-zero status (except in until or while loops, if-tests, list constructs)
 -o Option-Name	(none)	Invoke the Option-Name option
 -o pipefail	pipe failure	Causes a pipeline to return the exit status of the last command in the pipe that returned a non-zero return value.
--u	nounset	Attempt to use undefined variable outputs error message, and forces an exit
+-u	nounset	Attempt to use undefined (unbound) variable outputs error message, and forces an exit
 -v	verbose	Print each command to stdout before executing it
 -x	xtrace	Similar to -v, but expands commands
 -	(none)	End of options flag. All other arguments are positional parameters.
