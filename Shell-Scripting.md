@@ -569,6 +569,7 @@ done
 
 - http://mywiki.wooledge.org/Bashism
 - https://www.gnu.org/software/bash/manual/bashref.html#Bash-POSIX-Mode
+- http://www.etalabs.net/sh_tricks.html
 
 ## Script Usage Instructions from Comments
 
