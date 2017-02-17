@@ -644,6 +644,7 @@ style
 - Testing
   - https://github.com/jimeh/stub.sh
   - https://testanything.org/
+    - https://github.com/andsens/homeshick/blob/23cb8a7ed3fb654eb502313c3ba1c26bf4d730b2/.travis.yml#L6
     - https://github.com/jasonkarns/bats-mock
     - https://github.com/git/git/blob/master/t/test-lib.sh
     - https://github.com/illusori/bash-tap
