@@ -3,6 +3,8 @@
 
 ## Bash
 
+[[Script Template]]
+
 ### Common
 
 ```bash
