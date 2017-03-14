@@ -16,8 +16,6 @@
 
 set -euo pipefail
 IFS=$'\n\t'
-abspath="$(cd "${0%/*}" 2>/dev/null || exit 1; echo "$PWD"/"${0##*/}")"
-script_dir="$(dirname "$abspath")"
 # Influenced by https://dev.to/thiht/shell-scripts-matter
 # And see https://github.com/bf4/Notes/wiki/Shell-Scripting
 
@@ -63,7 +61,6 @@ logstamp() {
   fi
 }
 
-DEBUG="${DEBUG:-false}"
 readonly LOG_FILE="/tmp/$(basename "$0").log"
 info()    { echo "[INFO] timestamp='$(logstamp)' pid='$$'   $@" | tee -a "$LOG_FILE" >&2 ; }
 warning() { echo "[WARNING] timestamp='$(logstamp)' pid='$$'  $@" | tee -a "$LOG_FILE" >&2 ; }
@@ -71,6 +68,11 @@ error()   { echo "[ERROR] timestamp='$(logstamp)' pid='$$'   $@" | tee -a "$LOG_
 fatal()   { echo "[FATAL] timestamp='$(logstamp)' pid='$$'  $@" | tee -a "$LOG_FILE" >&2 ; exit 1 ; }
 debug()   { if [ "$DEBUG" = "true" ]; then 
             echo "[DEBUG] timestamp='$(logstamp)' pid='$$'  $@" | tee -a "$LOG_FILE" >&2 ; fi ; }
+
+#################################### init
+abspath="$(cd "${0%/*}" 2>/dev/null || exit 1; echo "$PWD"/"${0##*/}")"
+script_dir="$(dirname "$abspath")"
+DEBUG="${DEBUG:-false}"
 
 
 if [[ "${BASH_SOURCE[0]}" = "$0" ]]; then
