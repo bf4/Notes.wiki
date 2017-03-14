@@ -26,12 +26,13 @@ show_help() {
 }
 
 # Always log finish, bash pseudo-signal: EXIT
-# TODO: Add conditional on_exit
 # Usage:
 #   trap finish EXIT
+# Optional:
+#   Will execute a 'cleanup' function if defined.
 finish() {
   info "END Running script: ${0##*/}"
-  cleanup
+  command -v cleanup &>/dev/null && cleanup
   info "Killing any child processes"
   # shellcheck disable=SC2015
   pgrep -lP $$ && pkill -P $$ || true
