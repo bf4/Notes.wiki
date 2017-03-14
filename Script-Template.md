@@ -32,9 +32,9 @@ show_help() {
 # Usage:
 #   trap finish EXIT
 finish() {
-  echo "$(logstamp)[$$] END Running script: ${0##*/}" >&2
+  info "END Running script: ${0##*/}"
   cleanup
-  echo "[$$] Killing any child processes" >&2
+  info "Killing any child processes"
   # shellcheck disable=SC2015
   pgrep -lP $$ && pkill -P $$ || true
 }
@@ -44,7 +44,7 @@ finish() {
 #   trap 'finish_error $LINENO' ERR
 finish_error()  {
   errcode=$?
-  echo "$(logstamp) END ERROR Running script: ${0##*/}:$1: exited with '${errcode}'." >&2
+  error "END ERROR Running script: ${0##*/}:$1: exited with '${errcode}'." >&2
 }
 
 cleanup() {
@@ -65,12 +65,12 @@ logstamp() {
 
 DEBUG="${DEBUG:-false}"
 readonly LOG_FILE="/tmp/$(basename "$0").log"
-info()    { echo "[INFO]    $@" | tee -a "$LOG_FILE" >&2 ; }
-warning() { echo "[WARNING] $@" | tee -a "$LOG_FILE" >&2 ; }
-error()   { echo "[ERROR]   $@" | tee -a "$LOG_FILE" >&2 ; }
-fatal()   { echo "[FATAL]   $@" | tee -a "$LOG_FILE" >&2 ; exit 1 ; }
+info()    { echo "[INFO] timestamp='$(logstamp)' pid='$$'   $@" | tee -a "$LOG_FILE" >&2 ; }
+warning() { echo "[WARNING] timestamp='$(logstamp)' pid='$$'  $@" | tee -a "$LOG_FILE" >&2 ; }
+error()   { echo "[ERROR] timestamp='$(logstamp)' pid='$$'   $@" | tee -a "$LOG_FILE" >&2 ; }
+fatal()   { echo "[FATAL] timestamp='$(logstamp)' pid='$$'  $@" | tee -a "$LOG_FILE" >&2 ; exit 1 ; }
 debug()   { if [ "$DEBUG" = "true" ]; then 
-            echo "[DEBUG]   $@" | tee -a "$LOG_FILE" >&2 ; fi ; }
+            echo "[DEBUG] timestamp='$(logstamp)' pid='$$'  $@" | tee -a "$LOG_FILE" >&2 ; fi ; }
 
 
 if [[ "${BASH_SOURCE[0]}" = "$0" ]]; then
