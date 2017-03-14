@@ -1,3 +1,4 @@
+```bash
 #!/usr/bin/env bash
 #
 # Description:
@@ -125,3 +126,4 @@ case "$cmd" in
     ;;
 esac
 fi
+```
