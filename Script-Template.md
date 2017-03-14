@@ -78,6 +78,7 @@ if [[ "${BASH_SOURCE[0]}" = "$0" ]]; then
 trap finish EXIT
 trap 'finish_error $LINENO' ERR
 
+abort=0
 if [ -z "$GITHUB_AUTH_TOKEN" ]; then echo "GITHUB_AUTH_TOKEN not found in env"; abort=1; show_help; fi
 if [ -z "$1" ]; then echo "No command given"; abort=1; show_help; fi
 
@@ -115,7 +116,7 @@ case "$cmd" in
     shift
     create_status "$pr"
     ;;
-  help)
+  help|-h|--help)
     show_help
     ;;
 
