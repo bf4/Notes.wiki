@@ -29,35 +29,35 @@ Advanced Bash-Scripting Guide: http://tldp.org/LDP/abs/html/
 
 ### Common environment variables
 
-  
-`PATH` - Sets the search path for any executable command. Similar to the PATH variable in MSDOS.  
-  
-`HOME` - Home directory of the user.  
-  
-`MAIL` - Contains the path to the location where mail addressed to the user is stored.   
-  
+
+`PATH` - Sets the search path for any executable command. Similar to the PATH variable in MSDOS.
+
+`HOME` - Home directory of the user.
+
+`MAIL` - Contains the path to the location where mail addressed to the user is stored.
+
 `IFS` - Contains a string of characters which are used as word seperators in the command line. The string normally consists of the space, tab and the newline characters. To see them you will have to do an octal dump as follows:  ```$ echo $IFS | od -bc```
 
-`PS1` and `PS2` - Primary and secondary prompts in bash. PS1 is set to `$` by default and PS2 is set to `>` . To see the secondary prompt, just run the command :  ```$ ls |```  ... and press enter.  
-  
-`USER` - User login name.  
-  
-`TERM` - indicates the terminal type being used. This should be set correctly for editors like Vim to work correctly.  
-  
-`SHELL` - Determines the type of shell that the user sees on logging in.  
-  
+`PS1` and `PS2` - Primary and secondary prompts in bash. PS1 is set to `$` by default and PS2 is set to `>` . To see the secondary prompt, just run the command :  ```$ ls |```  ... and press enter.
+
+`USER` - User login name.
+
+`TERM` - indicates the terminal type being used. This should be set correctly for editors like Vim to work correctly.
+
+`SHELL` - Determines the type of shell that the user sees on logging in.
+
 
 Advanced: http://tldp.org/LDP/abs/html/refcards.html#AEN22402
 
 ### Some bash shell scripting rules
 
-  
-  * The first line in your script must be `#!/bin/bash`  
+
+  * The first line in your script must be `#!/bin/bash`
   * Before executing your script, you should make the script executable. You do it by using the following command:  ```$ chmod ugo+x your_shell_script.sh```
   * The name of your shell script must end with a `.sh` . This lets the user know that the file is a shell script. This is not compulsary but is the norm.
 
 ### Special symbols used in BASH scripting
-  
+
   * `$*` - This denotes all the parameters passed to the script at the time of its execution. Which includes `$1`, `$2` and so on.
   * `$0` - Name of the shell script being executed.
   * `$#` - Number of arguments specified in the command line.
@@ -65,11 +65,11 @@ Advanced: http://tldp.org/LDP/abs/html/refcards.html#AEN22402
   * `$$` - contains the process ID of the current shell. You can use this parameter while giving unique names to any temporary files that you create at the time of execution of the shell.
 
 Advanced: http://tldp.org/LDP/abs/html/refcards.html#AEN22402
-  
+
 ### Conditional statements
 
-'if' Statement example:  
-    
+'if' Statement example:
+
     if grep "aboutlinux" thisfile.html
     then
        echo "Found the word in the file"
@@ -78,19 +78,19 @@ Advanced: http://tldp.org/LDP/abs/html/refcards.html#AEN22402
     fi
 
 if's companion - test. `test` is an internal feature of the shell. 'test' evaluates the condition placed on its right, and returns either a true or false exit status.
-  
+
 ### Operators
 
-**Relational Operators**  
-  
+**Relational Operators**
+
   * `-eq` - Equal to
   * `-lt` - Less than
   * `-gt` - Greater than
   * `-ge` - Greater than or Equal to
   * `-le` - Less than or Equal to
-  
-**File related tests**  
-  
+
+**File related tests**
+
   * `-f file` - True if file exists and is a regular file.
   * `-r file` - True if file exists and is readable.
   * `-w file` - True if file exists and is writable.
@@ -109,8 +109,8 @@ Advanced: http://tldp.org/LDP/abs/html/refcards.html#AEN22593
   * `F1 -ef F2` - True if files F1 and F2 are hard links to the same file (binary)
   * `-t fd`     - True if fd is open and associated with a terminal (stdin: 0, stdout: 1, stderr: 2)
                   `[ ! -t 0 ]` input is `/dev/stdin`
-  
-**String tests**  
+
+**String tests**
 
   * `-n str` - True if string str is not a null string.
   * `-z str` - True if string str is a null string.
@@ -119,41 +119,41 @@ Advanced: http://tldp.org/LDP/abs/html/refcards.html#AEN22593
   * `str1 != str2` - True if both strings are unequal.
   * `-s file` - True if file exists and has a size greater than zero.
 
-Test also permits the checking of more than one expression in the same line.  
+Test also permits the checking of more than one expression in the same line.
 
   * `-a` - Performs the AND function
   * `-o` - Performs the OR function
-  
-**A few Example snippets of using test**  
-      
+
+**A few Example snippets of using test**
+
     test $d -eq 25 && echo $d
 
-  ... which means, if the value in the variable d is equal to 25, print the value. Otherwise don't print anything.  
-    
+  ... which means, if the value in the variable d is equal to 25, print the value. Otherwise don't print anything.
+
     test $s -lt 50 && do_something
-   
+
     if [ $d -eq 25 ]
     then
     echo $d
     fi
-    
-In the above example, I have used *`square brackets` instead of the keyword `test`* - which is another way of doing the same thing.  
-    
+
+In the above example, I have used *`square brackets` instead of the keyword `test`* - which is another way of doing the same thing.
+
     if [ $str1 == $str2 ]
     then
         //do something
     fi
-    
+
     if [ -n "$str1" -a -n "$str2" ]
     then
         echo 'Both $str1 and $str2 are not null'
     fi
 
-  
-... above, I have checked if both strings are not null then execute the echo command.  
-  
-**Things to remember while using test**  
-  
+
+... above, I have checked if both strings are not null then execute the echo command.
+
+**Things to remember while using test**
+
   1. If you are using square brackets `[ ]` instead of `test`, then care should be taken to insert a space after the `[` and before the `]`.
   2. `test` is confined to integer values only. Decimal values are simply truncated.
   3. Do not use wildcards for testing string equality - they are expanded by the shell to match the files in your directory rather than the string.
@@ -186,7 +186,7 @@ if [ ! -n "$1" ]
 then
   echo "Usage: `basename $0` argument1 argument2 etc."
   exit $E_BADARGS
-fi  
+fi
 
 echo
 
@@ -197,7 +197,7 @@ for arg in "$*"  # Doesn't work properly if "$*" isn't quoted.
 do
   echo "Arg #$index = $arg"
   let "index+=1"
-done             # $* sees all arguments as single word. 
+done             # $* sees all arguments as single word.
 echo "Entire arg list seen as single word."
 
 echo
@@ -210,7 +210,7 @@ for arg in "$@"
 do
   echo "Arg #$index = $arg"
   let "index+=1"
-done             # $@ sees arguments as separate words. 
+done             # $@ sees arguments as separate words.
 echo "Arg list seen as separate words."
 
 echo
@@ -222,7 +222,7 @@ for arg in $*
 do
   echo "Arg #$index = $arg"
   let "index+=1"
-done             # Unquoted $* sees arguments as separate words. 
+done             # Unquoted $* sees arguments as separate words.
 echo "Arg list seen as separate words."
 
 exit 0
@@ -394,12 +394,12 @@ exit "$exit_status"
 
 #### Case statement
 
-Case can match more than one pattern with each option. You can also use shell wild-cards for matching patterns.  
-    
+Case can match more than one pattern with each option. You can also use shell wild-cards for matching patterns.
+
     ...
     echo "Do you wish to continue? (y/n)"
     read ans
-    
+
     case $ans in
     Y|y) ;;
     [Yy][Ee][Ss]) ;;
@@ -412,69 +412,69 @@ Case can match more than one pattern with each option. You can also use shell wi
 
 #### while loop
 
-  
-`while` loop syntax -  
-    
+
+`while` loop syntax -
+
     while [ $num -gt 100 ]
     do
     sleep 5
     done
 
-  
-`break` - This keyword causes control to break out of the loop.  
-  
-`continue` - This keyword will suspend the execution of all statements following it and switches control to the top of the loop for the next iteration.  
+
+`break` - This keyword causes control to break out of the loop.
+
+`continue` - This keyword will suspend the execution of all statements following it and switches control to the top of the loop for the next iteration.
 
 #### until loop
 
-`until` complements `while` construct in the sense that the loop body here is executed repeatedly as long as the condition remains false.  
-  
-Syntax Example:  
-  
+`until` complements `while` construct in the sense that the loop body here is executed repeatedly as long as the condition remains false.
+
+Syntax Example:
+
     ...
     until [ -r myfile ]
     do
     sleep 5
     done
 
-  
-The above code is executed repeatedly until the file myfile can be read.  
+
+The above code is executed repeatedly until the file myfile can be read.
 
 #### for loop
 
-  
-`for` loop syntax example:  
-    
+
+`for` loop syntax example:
+
     for var in $PATH $MAIL $HOME
     do
        echo $var
     done
-    
+
     ...
     for file in *.java
     do
        javac $file
     done
 
-  
-You can use wildcard expressions in your scripts.   
+
+You can use wildcard expressions in your scripts.
 Read [Regular Expressions Tutorial](http://www.aboutlinux.info/2006/01/learn-how-to-use-regular-expressions.html) to know more.
-  
+
 ### The set and shift statements
 
-`set` - Lets you associate values with these positional parameters .  
-  
-For example:  
-    
+`set` - Lets you associate values with these positional parameters .
+
+For example:
+
     $ set `date` # Mon Jul 25 10:38:18 CDT 2016
     $ echo $1 #=> Mon
     $ echo $* #=> Mon
     $ echo $# #=> 6
     $ echo $2 #=> Jul
 
-  
-`shift` - transfers the contents of a positional parameter to its immediate lower numbered one. This goes on as many times it is called.  
-      
+
+`shift` - transfers the contents of a positional parameter to its immediate lower numbered one. This goes on as many times it is called.
+
     $ set `date` # Mon Jul 25 10:38:18 CDT 2016
     $ echo $1 $2 $3  #=> Mon Jul 25
     $ shift
@@ -492,31 +492,31 @@ For more information, read about TTY http://www.linusakesson.net/programming/tty
 
 #### read statement
 
-  
-Make your shell script interactive. `read` will let the user enter values while the script is being executed. When a program encounters the read statement, the program pauses at that point. Input entered through the keyboard id read into the variables following read, and the program execution continues.  
-  
-An example -  
-  
 
-    
+Make your shell script interactive. `read` will let the user enter values while the script is being executed. When a program encounters the read statement, the program pauses at that point. Input entered through the keyboard id read into the variables following read, and the program execution continues.
+
+An example -
+
+
+
     #!/bin/sh
     echo "Enter your name : "
     read name
     echo "Hello $name , Have a nice day."
 
-  
+
 
 
 ### Exit status of the last command
 
-  
+
 Every command returns a value after execution. This value is called the exit status or return value of the command. A command is said to be `true` if it executes successfully, and `false` if it fails. This can be checked in the script using the `$?` positional parameter.
 
 ### Exit codes
 
-[Quoting](https://pragprog.com/book/dccar2/build-awesome-command-line-applications-in-ruby-2): 
+[Quoting](https://pragprog.com/book/dccar2/build-awesome-command-line-applications-in-ruby-2):
 
-> FreeBSD has a list of recommendations in the man page for sysexits, available at [http:/www.freebsd.org/cgi/man.cgi?query=sysexits&sektion=3](http:/www.freebsd.org/cgi/man.cgi?query=sysexits&sektion=3) (or by running `man 3 sysexits` on any FreeBSD system). 
+> FreeBSD has a list of recommendations in the man page for sysexits, available at [http:/www.freebsd.org/cgi/man.cgi?query=sysexits&sektion=3](http:/www.freebsd.org/cgi/man.cgi?query=sysexits&sektion=3) (or by running `man 3 sysexits` on any FreeBSD system).
 
 > For example, it recommends using the value `64` for a problem parsing the command line and using `77` for a lack of permission to access a resource.
 
@@ -546,7 +546,7 @@ trap finish EXIT
     ```
 - http://stackoverflow.com/a/4384381
     ```bash
-# If you want to be able to handle an error instead of blindly exiting, 
+# If you want to be able to handle an error instead of blindly exiting,
 # instead of using set -e, use a trap on the ERR pseudo signal.
 
 #!/bin/bash
@@ -618,11 +618,11 @@ fi
 
 ## Sources
 
-- Linux Shell Scripting Tutorial @ [Cyberciti.biz](http://bash.cyberciti.biz/guide/Main_Page)  
-- Introduction to BASH Programming @ [Tldp.org](http://www.tldp.org/HOWTO/Bash-Prog-Intro-HOWTO.html)  
-- BASH FAQ @ [Greg's Wiki](http://mywiki.wooledge.org/BashFAQ?action=show&redirect=BashFaq)  
-- BASH Pitfalls @ [Greg's Wiki](http://mywiki.wooledge.org/BashPitfalls)  
-- Unix shell scripting resource @ [Shelldorado](http://www.shelldorado.com/)  
+- Linux Shell Scripting Tutorial @ [Cyberciti.biz](http://bash.cyberciti.biz/guide/Main_Page)
+- Introduction to BASH Programming @ [Tldp.org](http://www.tldp.org/HOWTO/Bash-Prog-Intro-HOWTO.html)
+- BASH FAQ @ [Greg's Wiki](http://mywiki.wooledge.org/BashFAQ?action=show&redirect=BashFaq)
+- BASH Pitfalls @ [Greg's Wiki](http://mywiki.wooledge.org/BashPitfalls)
+- Unix shell scripting resource @ [Shelldorado](http://www.shelldorado.com/)
   - http://www.shelldorado.com/goodcoding/cmdargs.html
 - http://www.aboutlinux.info/2005/10/10-seconds-guide-to-bash-shell.html
 - http://www.catonmat.net/blog/the-definitive-guide-to-bash-command-line-history/
@@ -683,12 +683,12 @@ style
   - http://ngauthier.com/2012/02/quick-tests-with-bash.html
   - http://www.shellcheck.net/
     - https://github.com/koalaman/shellcheck#gallery-of-bad-code
-    - `bin/test`    
+    - `bin/test`
     ```bash
     #!/usr/bin/env bash
-    
+
     set -o pipefail
-    
+
     check_files() {
       # shellcheck disable=SC2124
       local files=$@
@@ -698,7 +698,7 @@ style
       # shellcheck disable=SC2086
       shellcheck --format=tty --shell=bash $files
       result=$?
-    
+
       if [[ $result -eq 0 ]]; then
         echo "SUCCESS"
       else
@@ -708,7 +708,7 @@ style
     }
     # shellcheck disable=SC2046
     check_files $(find . \( -name '*.sh' -o -name '*.bash' \))
-    
+
     check_files "$0"
     ```
 
@@ -717,16 +717,16 @@ style
     ```bash
     #!/usr/bin/env bash
     set -eo pipefail
-    
+
     linux() {
       ./bin/setup_ci
     }
-    
+
     osx() {
       brew update
       brew install shellcheck || brew upgrade shellcheck
     }
-    
+
     if [ "$(uname -s)" = "Darwin" ]; then
       osx
     else
@@ -740,32 +740,32 @@ style
     #!/usr/bin/env bash
     # From https://github.com/Originate/git-town/blob/c6708385bbfe8b890c8ddb9e09ff0c991a9f3129/bin/circleci-install-shellcheck
     set -e
-    
+
     #
     # Installs ShellCheck on CircleCI if necessary.
     #
-    
-    
+
+
     # the version of shellcheck to be installed
     VERSION=0.4.1
-    
+
     # path to the cached ShellCheck binary
     BIN_PATH=~/.cabal/bin/shellcheck
-    
-    
+
+
     # Installs the current version of ShellCheck
     function install_shellcheck {
       echo "Installing ShellCheck $VERSION"
       cabal update --verbose=0
       cabal install --verbose=0 shellcheck-$VERSION
     }
-    
-    
+
+
     function currently_installed_shellcheck_version {
       $BIN_PATH -V | grep version: | cut -d: -f2 | awk '{print $1}'
     }
-    
-    
+
+
     if [ ! -f $BIN_PATH ]; then
       echo "No ShellCheck found"
       install_shellcheck
