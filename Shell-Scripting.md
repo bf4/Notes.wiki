@@ -12,7 +12,9 @@ abspath="$(cd "${0%/*}" 2>/dev/null; echo "$PWD"/"${0##*/}")"
 root_dir=`dirname "$abspath"`
 ```
 
-`set` Options http://www.tldp.org/LDP/abs/html/options.html
+Advanced Bash-Scripting Guide: http://tldp.org/LDP/abs/html/
+
+**`set` Options** http://www.tldp.org/LDP/abs/html/options.html
 
 ```
 -e	errexit	Abort script at first error, when a command exits with non-zero status (except in until or while loops, if-tests, list constructs)
@@ -45,6 +47,8 @@ root_dir=`dirname "$abspath"`
 `SHELL` - Determines the type of shell that the user sees on logging in.  
   
 
+Advanced: http://tldp.org/LDP/abs/html/refcards.html#AEN22402
+
 ### Some bash shell scripting rules
 
   
@@ -59,6 +63,8 @@ root_dir=`dirname "$abspath"`
   * `$#` - Number of arguments specified in the command line.
   * `$?` - Exit status of the last command.
   * `$$` - contains the process ID of the current shell. You can use this parameter while giving unique names to any temporary files that you create at the time of execution of the shell.
+
+Advanced: http://tldp.org/LDP/abs/html/refcards.html#AEN22402
   
 ### Conditional statements
 
@@ -91,6 +97,18 @@ if's companion - test. `test` is an internal feature of the shell. 'test' evalua
   * `-x file` - True if file exists and is executable.
   * `-d file` - True if file exists and is a directory.
   * `-s file` - True if file exists and has a size greater than zero.
+
+Advanced: http://tldp.org/LDP/abs/html/refcards.html#AEN22593
+
+  * `-e file`   - True if file exists
+  * `-L file`   - True if file is a symbolic link
+  * `-p file`   - True if file is a pipe
+  * `-S file`   - True if file is a socket
+  * `F1 -nt F2` - True if file F1 is newer than F2 (binary)
+  * `F1 -ot F2` - True if file F1 is older than F2 (binary)
+  * `F1 -ef F2` - True if files F1 and F2 are hard links to the same file (binary)
+  * `-t fd`     - True if fd is open and associated with a terminal (stdin: 0, stdout: 1, stderr: 2)
+                  `[ ! -t 0 ]` input is `/dev/stdin`
   
 **String tests**  
 
@@ -139,6 +157,11 @@ In the above example, I have used *`square brackets` instead of the keyword `tes
   1. If you are using square brackets `[ ]` instead of `test`, then care should be taken to insert a space after the `[` and before the `]`.
   2. `test` is confined to integer values only. Decimal values are simply truncated.
   3. Do not use wildcards for testing string equality - they are expanded by the shell to match the files in your directory rather than the string.
+
+**Parameter Substitution and Expansion**
+
+Advanced: http://tldp.org/LDP/abs/html/refcards.html#AEN22728
+
 
 #### Arguments
 
@@ -759,6 +782,7 @@ style
     ```
 
 - Scripts
+  - https://github.com/josh/senv/blob/master/senv is amazing and has tests
   - https://raw.githubusercontent.com/logentries/le_aws/master/install_le_aws.sh
   - https://github.com/coto/server-easy-install/blob/master/lib/core.sh
   - https://github.com/github/platform-samples/blob/master/api/bash/repo-list-export.sh
