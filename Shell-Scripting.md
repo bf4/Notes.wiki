@@ -615,6 +615,11 @@ if [[ $abort -gt 0 || $1 = "-h" || $1 = "--help" ]]; then
   exit $abort
 fi
 ```
+#### Pipes and redirection
+
+Mirror stdout to stderr, useful for seeing data going through a pipe
+
+`alias peek='tee >(cat 1>&2)'`
 
 ## Sources
 
