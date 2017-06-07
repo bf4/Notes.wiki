@@ -592,6 +592,27 @@ while true; do
 done
 ```
 
+A trap that you can add to:
+
+```bash
+# http://www.linuxjournal.com/content/use-bash-trap-statement-cleanup-temporary-files
+declare -a on_exit_items
+add_on_exit() {
+  local n=${#on_exit_items[*]}
+  on_exit_items[$n]="$*"
+  if [[ $n -eq 0 ]]; then
+    echo "Setting trap" >&2
+    trap finish EXIT
+  fi
+}
+finish() {
+  for i in "${on_exit_items[@]}"; do
+    echo "on_exit: $i"
+    eval $i
+  done
+}
+```
+
 ## Bashisms
 
 - http://mywiki.wooledge.org/Bashism
