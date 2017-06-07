@@ -538,14 +538,15 @@ Every command returns a value after execution. This value is called the exit sta
 - https://github.com/ged/sysexits/blob/11eac5b8547f5dd2164aaa9e33363b1efecfdf50/lib/sysexits.rb#L84 [2](https://bitbucket.org/ged/sysexits/src/fceed90336a35b7f5245d46def8eae7d1f4c684c/lib/sysexits.rb?at=default&fileviewer=file-view-default)
 - Bash pseudo-signals https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#Bourne-Shell-Builtins
 - http://redsymbol.net/articles/bash-exit-traps/ for using `EXIT` (or prefer `trap finish TERM INT http://unix.stackexchange.com/a/149093 )
-    ```bash
+```bash
 function finish {
   # Your cleanup code here
 }
 trap finish EXIT
-    ```
+```
+
 - http://stackoverflow.com/a/4384381
-    ```bash
+```bash
 # If you want to be able to handle an error instead of blindly exiting,
 # instead of using set -e, use a trap on the ERR pseudo signal.
 
@@ -565,9 +566,10 @@ f () {
 trap f ERR
 # do some stuff
 false # returns 1 so it triggers the trap
-    ```
+```
+
 - Signals examples https://gist.github.com/bf4/b50e62678f2305bfdd707901cb91a3f9
-    ```bash
+```bash
     errtrap()
 {
   errcode=$?
@@ -588,7 +590,7 @@ while true; do
   fi
   sl > /dev/null 2>&1 #external command
 done
-   ```
+```
 
 ## Bashisms
 
@@ -615,6 +617,7 @@ if [[ $abort -gt 0 || $1 = "-h" || $1 = "--help" ]]; then
   exit $abort
 fi
 ```
+
 #### Pipes and redirection
 
 Mirror stdout to stderr, useful for seeing data going through a pipe
