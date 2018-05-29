@@ -158,7 +158,7 @@ strip_line_breaks() {
 ## Strip tabs
 
 ```bash
-strip_line_breaks() {
+strip_tabs() {
   while read -r line; do
     # Can't use printf as it tries to interpolate
     # shellcheck disable=SC2059
